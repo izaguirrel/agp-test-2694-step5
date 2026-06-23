@@ -3,6 +3,6 @@
   "version": "1.0.0",
   "description": "Test repo for GUIDE-2694 Step 5: cross-ecosystem isolation",
   "dependencies": {
-    "guava": "0.0.3"
+    "guava": "^0.0.5"
   }
 }
