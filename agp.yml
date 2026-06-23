@@ -1,0 +1,54 @@
+# Sonatype Guide — Agentic Patches Configuration
+# Learn more: https://guide.sonatype.com
+# File: agp.yml (repository root)
+#
+# This configuration file customizes AGP's behavior for your Maven project.
+# Uncomment and adjust sections as needed.
+
+version: "1"
+
+# Ignore patterns - paths and packages AGP should skip
+# Adjust these patterns based on your project structure.
+ignore:
+  # Paths to exclude from dependency scanning
+  paths:
+    - "**/target/**"          # Maven build output
+    - "**/.mvn/**"            # Maven wrapper files
+  # Packages to never upgrade (add specific packages if needed)
+  packages: []
+    # Example: Prevent upgrading a specific dependency
+    # - "com.example:legacy-library"
+
+# Build validation after upgrades
+# These commands verify that upgraded dependencies don't break the build.
+validation:
+  enabled: false
+  commands:
+    - "mvn compile -q"        # Compile the project (quiet mode)
+    # - "mvn test -q"         # Run tests (uncomment when tests are added)
+  timeout: 10m
+
+# Pull request configuration
+# Customize how AGP creates and labels PRs.
+pr:
+  labels:
+    - dependencies
+    - automated
+    - agp
+  draft: true                 # Create PRs as draft (change to false when ready for auto-review)
+  titleTemplate: "chore(deps): {{.GroupName}}"
+  branchTemplate: "agp/{{.GroupID}}"
+  reviewers: []
+    # Add GitHub usernames for auto-assignment
+    # - "your-username"
+
+# Rate limiting - control how many PRs AGP creates
+# Adjust based on your team's capacity to review PRs.
+limits:
+  maxOpenPRs: 5               # Maximum PRs open at any time
+  maxPRsPerRun: 10            # Maximum PRs created per workflow run
+  waitPeriod:
+    major: 7d                 # Wait 7 days before creating major version upgrade PR
+    minor: 3d                 # Wait 3 days before creating minor version upgrade PR
+    patch: 1d                 # Wait 1 day before creating patch version upgrade PR
+
